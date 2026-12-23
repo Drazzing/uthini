@@ -2,6 +2,7 @@
  * Contact form — Pages Function. Email via EMAIL_WORKER → uthini-contact-email.
  * Setup: docs/contact-form-email.md
  * Env: CONTACT_TO, CONTACT_FROM, CONTACT_FROM_NAME
+ * Optional: TURNSTILE_SECRET_KEY (Cloudflare Turnstile verification)
  */
 
 const LIMITS = {
@@ -33,7 +34,18 @@ const CONTACT_PREF_LABELS = {
 const RATE_LIMIT = { max: 5, windowSeconds: 900 };
 const MAX_BODY_BYTES = 32768;
 const SITE_ORIGINS = new Set(["https://uthini.com", "https://www.uthini.com"]);
-const SITE_HOSTS = new Set(["uthini.com", "www.uthini.com"]);
+const MIN_SUBMIT_MS = 3000;
+const MAX_SUBMIT_AGE_MS = 24 * 60 * 60 * 1000;
+const FUTURE_SKEW_MS = 5000;
+const SPAM_PHRASES = [
+  "buy backlinks",
+  "guest post",
+  "casino",
+  "crypto recovery",
+  "seo package",
+  "rank #1",
+];
+const SOLICIT_PHRASE_RE = /\b(message me|contact me|dm me|reach me)\b/;
 
 function redirectToContact(params) {
   const qs = new URLSearchParams(params).toString();
@@ -49,6 +61,11 @@ function redirectToContact(params) {
 function rejectValidation(logReason, userReason = "validation") {
   console.error("[contact-form] validation failed:", logReason);
   return redirectToContact({ thanks: "0", reason: userReason });
+}
+
+function dropSpam(reason) {
+  console.warn("[contact-form] dropped spam:", reason);
+  return redirectToContact({ thanks: "1" });
 }
 
 function sanitize(value) {
@@ -97,13 +114,12 @@ function isPreviewHost(hostname) {
   return hostname === "pages.dev" || hostname.endsWith(".pages.dev");
 }
 
+/**
+ * Accept same-origin browser posts, or Origin/Referer matching the live site
+ * or a *.pages.dev preview. Reject raw curl/script posts with no origin signals.
+ */
 function isAllowedRequest(request) {
   if (request.headers.get("Sec-Fetch-Site") === "same-origin") {
-    return true;
-  }
-
-  const host = (request.headers.get("Host") || "").split(":")[0].toLowerCase();
-  if (SITE_HOSTS.has(host) && request.headers.get("Sec-Fetch-Site") !== "cross-site") {
     return true;
   }
 
@@ -115,11 +131,81 @@ function isAllowedRequest(request) {
       if (SITE_ORIGINS.has(url.origin)) return true;
       if (url.protocol === "https:" && isPreviewHost(url.hostname)) return true;
     } catch {
-      if (header === "Referer") return false;
+      // Invalid Origin/Referer URL — keep checking other headers.
     }
   }
 
   return false;
+}
+
+/**
+ * @returns {string|null} drop reason, or null if timing is acceptable
+ */
+function getSubmitTimingFailure(tsRaw, now = Date.now()) {
+  if (tsRaw == null || String(tsRaw).trim() === "") {
+    return "timing-missing";
+  }
+  const ts = Number(tsRaw);
+  if (!Number.isFinite(ts)) {
+    return "timing-invalid";
+  }
+  if (ts > now + FUTURE_SKEW_MS) {
+    return "timing-future";
+  }
+  const age = now - ts;
+  if (age < MIN_SUBMIT_MS) {
+    return "timing-too-fast";
+  }
+  if (age > MAX_SUBMIT_AGE_MS) {
+    return "timing-too-old";
+  }
+  return null;
+}
+
+/**
+ * High-confidence spam signals only — keep false-positive risk near zero
+ * for normal Australian business / AI / compliance / venture enquiries.
+ * @returns {string|null}
+ */
+function detectSpamContent(subject, message) {
+  const text = `${subject} ${message}`.toLowerCase();
+
+  const urlMatches = text.match(/https?:\/\//g);
+  if (urlMatches && urlMatches.length >= 4) {
+    return "excessive-urls";
+  }
+
+  if (/t\.me\//.test(text)) {
+    return "telegram-link";
+  }
+  if (/wa\.me\//.test(text)) {
+    return "whatsapp-link";
+  }
+
+  const hasTelegram = /\btelegram\b/.test(text);
+  if (hasTelegram && (SOLICIT_PHRASE_RE.test(text) || /(?:^|[\s(,])@\w+/.test(text))) {
+    return "telegram-solicit";
+  }
+
+  const hasWhatsapp = /\bwhatsapp\b/.test(text);
+  if (hasWhatsapp && (SOLICIT_PHRASE_RE.test(text) || /\b(chat|call me)\b/.test(text))) {
+    return "whatsapp-solicit";
+  }
+
+  for (const phrase of SPAM_PHRASES) {
+    if (text.includes(phrase)) {
+      return `spam-phrase:${phrase}`;
+    }
+  }
+
+  return null;
+}
+
+function honeypotTriggered(formData) {
+  if (sanitize(formData.get("_gotcha"))) return "_gotcha";
+  if (sanitize(formData.get("_fax"))) return "_fax";
+  if (sanitize(formData.get("website"))) return "website";
+  return null;
 }
 
 function getClientIp(request) {
@@ -140,6 +226,37 @@ async function isRateLimited(ip) {
     expirationTtl: RATE_LIMIT.windowSeconds,
   });
   return false;
+}
+
+async function verifyTurnstile(env, token, ip) {
+  const secret = String(env.TURNSTILE_SECRET_KEY || "").trim();
+  if (!secret) {
+    return { skipped: true, ok: true };
+  }
+
+  if (!token) {
+    return { skipped: false, ok: false };
+  }
+
+  const body = new URLSearchParams();
+  body.set("secret", secret);
+  body.set("response", token);
+  if (ip && ip !== "unknown") {
+    body.set("remoteip", ip);
+  }
+
+  try {
+    const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body,
+    });
+    const data = await response.json();
+    return { skipped: false, ok: data && data.success === true };
+  } catch (err) {
+    console.error("[contact-form] turnstile verify failed:", err);
+    return { skipped: false, ok: false };
+  }
 }
 
 async function sendEmail(worker, payload) {
@@ -214,8 +331,19 @@ export async function onRequestPost(context) {
     return rejectValidation("form-data");
   }
 
-  if (sanitize(formData.get("_gotcha")) || sanitize(formData.get("_fax"))) {
-    return rejectValidation("honeypot");
+  const honeypotField = honeypotTriggered(formData);
+  if (honeypotField) {
+    return dropSpam(`honeypot:${honeypotField}`);
+  }
+
+  const timingFailure = getSubmitTimingFailure(formData.get("_ts"));
+  if (timingFailure) {
+    return dropSpam(timingFailure);
+  }
+
+  const turnstile = await verifyTurnstile(env, sanitize(formData.get("cf-turnstile-response")), ip);
+  if (!turnstile.ok) {
+    return rejectValidation("turnstile");
   }
 
   const name = sanitizeHeaderValue(formData.get("name")).slice(0, LIMITS.name);
@@ -233,6 +361,11 @@ export async function onRequestPost(context) {
 
   if (!isValidPhone(phone)) {
     return rejectValidation("phone");
+  }
+
+  const spamReason = detectSpamContent(subject, message);
+  if (spamReason) {
+    return dropSpam(spamReason);
   }
 
   const subjectLine = `Uthini Solutions: ${subject || "Enquiry"}`.slice(0, 400);
@@ -262,3 +395,13 @@ export async function onRequestPost(context) {
   }
   return redirectToContact({ thanks: "0", reason: "send" });
 }
+
+export {
+  isAllowedRequest,
+  getSubmitTimingFailure,
+  detectSpamContent,
+  honeypotTriggered,
+  dropSpam,
+  MIN_SUBMIT_MS,
+  MAX_SUBMIT_AGE_MS,
+};

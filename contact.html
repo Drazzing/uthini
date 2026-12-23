@@ -84,6 +84,13 @@
               <label for="contact-fax">Leave blank</label>
               <input type="text" id="contact-fax" name="_fax" tabindex="-1" autocomplete="off">
             </div>
+            <!-- Decoy field: visually hidden (not display:none) so naive bots fill it -->
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="contact-website">Website</label>
+              <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <!-- Page-load timestamp for minimum submit-time check (set by js/contact.js) -->
+            <input type="hidden" id="contact-ts" name="_ts" value="">
 
             <p class="contact-form__note">Fields marked <span class="required" aria-hidden="true">*</span> are required.</p>
 

@@ -49,7 +49,7 @@ npx wrangler@4 pages dev dist
 
 Headers in `_headers` (static) and `functions/_middleware.js` (form responses) — keep CSP in sync.
 
-Contact form: origin check, rate limit, honeypots, sanitization. Recipients only in Cloudflare env vars.
+Contact form: origin check, min submit time, honeypots, spam heuristics, rate limit, sanitization (optional Turnstile). Recipients only in Cloudflare env vars.
 
 ### Google search
 
