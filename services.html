@@ -36,7 +36,12 @@
         <ul id="main-menu">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="services.html" aria-current="page">Services</a></li>
+          <li class="nav-item--has-sub">
+            <a href="services.html" aria-current="page">Services</a>
+            <ul class="nav-sub">
+              <li><a href="adm-audit.html">ADM Audit</a></li>
+            </ul>
+          </li>
           <li class="nav-item--has-sub">
             <a href="software.html">Software</a>
             <ul class="nav-sub">
@@ -118,6 +123,18 @@
         </div>
       </section>
 
+      <aside class="services-ai-banner" id="adm-audit" aria-labelledby="services-adm-banner-title">
+        <div class="services-ai-banner__content">
+          <p class="services-eyebrow">AI &amp; Automated Decision Compliance</p>
+          <h2 id="services-adm-banner-title" class="services-ai-banner__title">AI &amp; Automated Decision (ADM) Compliance Audit</h2>
+          <p class="services-ai-banner__text">A fixed-scope, 10-business-day technical inspection of AI tools, agents and automated workflows touching personal data. Your legal team gets the facts to work from — not legal advice.</p>
+        </div>
+        <div class="services-ai-banner__actions">
+          <a href="adm-audit.html" class="cta">View the audit</a>
+          <a href="contact.html?enquiry=adm#contact-form" class="cta cta--secondary">Book a call</a>
+        </div>
+      </aside>
+
       <aside class="services-ai-banner" id="ai-services" aria-labelledby="services-ai-banner-title">
         <div class="services-ai-banner__content">
           <p class="services-eyebrow">AI + technology</p>
@@ -169,6 +186,7 @@
       <nav aria-label="Footer navigation">
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
+        <a href="adm-audit.html">ADM Audit</a>
         <a href="founders.html">Founders</a>
         <a href="software.html">Software</a>
         <a href="contact.html">Contact Us</a>

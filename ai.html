@@ -36,7 +36,12 @@
         <ul id="main-menu">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li class="nav-item--has-sub">
+            <a href="services.html">Services</a>
+            <ul class="nav-sub">
+              <li><a href="adm-audit.html">ADM Audit</a></li>
+            </ul>
+          </li>
           <li class="nav-item--has-sub">
             <a href="software.html">Software</a>
             <ul class="nav-sub">
@@ -98,6 +103,18 @@
         </div>
       </section>
 
+      <aside class="services-ai-banner" id="adm-audit" aria-labelledby="ai-adm-banner-title">
+        <div class="services-ai-banner__content">
+          <p class="services-eyebrow">AI &amp; Automated Decision Compliance</p>
+          <h2 id="ai-adm-banner-title" class="services-ai-banner__title">Need clarity on what your AI systems do with personal data?</h2>
+          <p class="services-ai-banner__text">Our ADM Compliance Audit is a fixed-scope, 10-business-day engagement. A Head of Engineering inspects code, prompts and API pipelines and delivers technical findings for your legal team to review and sign off on.</p>
+        </div>
+        <div class="services-ai-banner__actions">
+          <a href="adm-audit.html" class="cta">View the audit</a>
+          <a href="contact.html?enquiry=adm#contact-form" class="cta cta--secondary">Book a call</a>
+        </div>
+      </aside>
+
       <section aria-labelledby="ai-engagements-title">
         <p class="services-eyebrow">Typical engagements</p>
         <h2 id="ai-engagements-title" class="services-section-title">Start focused, prove value, then scale carefully</h2>
@@ -139,6 +156,7 @@
       <nav aria-label="Footer navigation">
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
+        <a href="adm-audit.html">ADM Audit</a>
         <a href="founders.html">Founders</a>
         <a href="software.html">Software</a>
         <a href="contact.html">Contact Us</a>
