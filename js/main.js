@@ -82,7 +82,9 @@
     });
   }
 
-  /* Scroll reveal – sections fade/slide in when in view */
+  /* Scroll reveal – sections fade/slide in when in view.
+     Use threshold 0 so tall single-section pages (e.g. service landings)
+     still reveal when any part enters the viewport on mobile. */
   var revealEls = document.querySelectorAll(".section--reveal");
   if (revealEls.length && "IntersectionObserver" in window) {
     var observer = new IntersectionObserver(
@@ -90,10 +92,11 @@
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
           }
         });
       },
-      { rootMargin: "0px 0px -60px 0px", threshold: 0.1 }
+      { rootMargin: "0px 0px -40px 0px", threshold: 0 }
     );
     revealEls.forEach(function (el) {
       observer.observe(el);

@@ -56,7 +56,12 @@
         <ul id="main-menu">
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li class="nav-item--has-sub">
+            <a href="services.html">Services</a>
+            <ul class="nav-sub">
+              <li><a href="adm-audit.html">ADM Audit</a></li>
+            </ul>
+          </li>
           <li class="nav-item--has-sub">
             <a href="software.html">Software</a>
             <ul class="nav-sub">
@@ -81,6 +86,20 @@
         <a href="contact.html?enquiry=founder#contact-form" class="cta hero__cta">Let&rsquo;s Deliver on Your Imagination</a>
         <a href="#how-it-works" class="cta cta--secondary">See How It Works</a>
       </div>
+    </section>
+
+    <section class="section section--reveal home-adm-banner" aria-labelledby="home-adm-banner-title">
+      <aside class="services-ai-banner" aria-labelledby="home-adm-banner-title">
+        <div class="services-ai-banner__content">
+          <p class="services-eyebrow">AI &amp; Automated Decision Compliance</p>
+          <h2 id="home-adm-banner-title" class="services-ai-banner__title">AI &amp; Automated Decision (ADM) Compliance Audit</h2>
+          <p class="services-ai-banner__text">Australia&rsquo;s Privacy Act automated-decision disclosure rules have been in force since 10 December 2026. In a fixed-scope, 10-business-day engagement, a Head of Engineering inspects your code, prompts and API pipelines. You get a register of every AI tool and automated workflow touching personal data, a red/amber/green risk and gap report, technical input for your legal team, and a 90-day fix roadmap.</p>
+        </div>
+        <div class="services-ai-banner__actions">
+          <a href="adm-audit.html" class="cta">View the audit</a>
+          <a href="contact.html?enquiry=adm#contact-form" class="cta cta--secondary">Book a call</a>
+        </div>
+      </aside>
     </section>
 
     <section class="section section--reveal section--card" aria-labelledby="why-partner">
@@ -189,6 +208,7 @@
       <nav aria-label="Footer navigation">
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
+        <a href="adm-audit.html">ADM Audit</a>
         <a href="founders.html">Founders</a>
         <a href="software.html">Software</a>
         <a href="contact.html">Contact Us</a>

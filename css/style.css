@@ -273,7 +273,7 @@ a:hover {
     transition: max-height 0.35s var(--ease-out), opacity 0.25s var(--ease-out);
   }
   .main-nav:not([aria-hidden="true"]) ul {
-    max-height: 26rem;
+    max-height: 34rem;
     opacity: 1;
   }
   .main-nav ul li {
@@ -429,6 +429,12 @@ main > section.section:first-child {
   margin: 0 0 var(--space-xl);
   color: var(--color-text-muted);
 }
+.services-hero__format {
+  max-width: 44rem;
+  margin: 0 0 var(--space-xl);
+  font-weight: 600;
+  color: var(--color-text);
+}
 .services-hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -547,10 +553,24 @@ main > section.section:first-child {
   align-self: flex-start;
   text-align: center;
 }
+.services-ai-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  flex-shrink: 0;
+  align-self: flex-start;
+}
 @media (min-width: 48rem) {
   .services-ai-banner__cta {
     align-self: center;
   }
+  .services-ai-banner__actions {
+    align-self: center;
+    justify-content: flex-end;
+  }
+}
+.home-adm-banner {
+  padding-block: var(--space-xl) 0;
 }
 .services-process__list {
   display: grid;
@@ -600,6 +620,45 @@ main > section.section:first-child {
 .services-final-cta p {
   max-width: 36rem;
   margin: 0 auto var(--space-xl);
+}
+.services-final-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  justify-content: center;
+}
+.services-final-cta .cta--secondary {
+  border-color: var(--color-surface);
+  color: var(--color-surface);
+}
+.services-final-cta .cta--secondary:hover {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+.faq-list {
+  margin: 0;
+  padding: 0;
+  max-width: 44rem;
+}
+.faq-item {
+  margin: 0 0 var(--space-lg);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.faq-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.faq-item dt {
+  margin: 0 0 var(--space-xs);
+  font-weight: 700;
+  color: var(--color-text);
+}
+.faq-item dd {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.55;
 }
 .section--reveal {
   opacity: 0;

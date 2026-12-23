@@ -1,5 +1,5 @@
 /**
- * Contact page: thanks/error states and submit UX.
+ * Contact page: thanks/error states, enquiry preselect, and submit UX.
  */
 (function () {
   "use strict";
@@ -16,8 +16,51 @@
   var submitBtn = document.getElementById("contact-submit-btn");
   var submitText = submitBtn && submitBtn.querySelector(".cta__text");
   var submitSpinner = submitBtn && submitBtn.querySelector(".cta__spinner");
+  var messageEl = document.getElementById("contact-message");
+  var eyebrowEl = document.getElementById("contact-eyebrow");
+  var titleEl = document.getElementById("contact-title");
+  var introEl = document.getElementById("contact-intro");
+  var nextListEl = document.getElementById("contact-next-list");
+  var fitTitleEl = document.getElementById("contact-fit-title");
+  var fitCopyEl = document.getElementById("contact-fit-copy");
+  var backLinkEl = document.getElementById("contact-back-link");
   var enquiry = params.get("enquiry");
   var contactPref = params.get("contact_pref");
+
+  var copy = {
+    default: {
+      eyebrow: "We deliver on your imagination",
+      title: "Share your business idea",
+      intro:
+        "Tell us about your idea and why you're the right person to lead it. We partner with ambitious founders through equity-based venture building — zero upfront cost, end-to-end delivery.",
+      next: [
+        "We review your idea and assess partnership fit.",
+        "If there is alignment, we will suggest a conversation to explore vision and feasibility.",
+        "You will hear back as soon as we can, usually within a business day.",
+      ],
+      fitTitle: "A good fit",
+      fitHtml:
+        'Founders with deep domain knowledge, full-time commitment, and a strong business idea ready for end-to-end execution. <a href="founders.html">See who we partner with</a>.',
+      backHref: "index.html",
+      backLabel: "Back to home",
+    },
+    adm: {
+      eyebrow: "AI & Automated Decision Compliance",
+      title: "Book an ADM compliance audit scoping call",
+      intro:
+        "Tell us about the AI tools, agents or automated workflows you use on personal data. This is a fixed-scope technical engagement — we do not provide legal advice.",
+      next: [
+        "We review your outline and confirm whether the fixed-scope audit is a fit.",
+        "If it is, we schedule a short scoping call to agree systems, access and timeline.",
+        "You will hear back as soon as we can, usually within a business day.",
+      ],
+      fitTitle: "What to include",
+      fitHtml:
+        'A short list of AI tools and automated workflows, the teams that own them, and whether personal data is involved. <a href="adm-audit.html">Read about the audit</a>.',
+      backHref: "adm-audit.html",
+      backLabel: "Back to ADM audit",
+    },
+  };
 
   function selectIfValid(selectEl, value) {
     if (!selectEl || !value) return;
@@ -29,13 +72,53 @@
     }
   }
 
-  selectIfValid(enquiryEl, enquiry);
-  selectIfValid(contactPrefEl, contactPref);
-
   function setHidden(el, isHidden) {
     if (!el) return;
     el.hidden = isHidden;
     el.style.display = isHidden ? "none" : "";
+  }
+
+  function applyEnquiryCopy(value) {
+    var mode = value === "adm" ? "adm" : "default";
+    var data = copy[mode];
+
+    if (eyebrowEl) eyebrowEl.textContent = data.eyebrow;
+    if (titleEl) titleEl.textContent = data.title;
+    if (introEl) introEl.textContent = data.intro;
+
+    if (messageEl) {
+      var placeholder =
+        mode === "adm"
+          ? messageEl.getAttribute("data-placeholder-adm")
+          : messageEl.getAttribute("data-placeholder-default");
+      if (placeholder) messageEl.setAttribute("placeholder", placeholder);
+    }
+
+    if (nextListEl) {
+      nextListEl.innerHTML = data.next
+        .map(function (item) {
+          return "<li>" + item + "</li>";
+        })
+        .join("");
+    }
+
+    if (fitTitleEl) fitTitleEl.textContent = data.fitTitle;
+    if (fitCopyEl) fitCopyEl.innerHTML = data.fitHtml;
+
+    if (backLinkEl) {
+      backLinkEl.href = data.backHref;
+      backLinkEl.textContent = data.backLabel;
+    }
+  }
+
+  selectIfValid(enquiryEl, enquiry);
+  selectIfValid(contactPrefEl, contactPref);
+  applyEnquiryCopy(enquiryEl ? enquiryEl.value : enquiry);
+
+  if (enquiryEl) {
+    enquiryEl.addEventListener("change", function () {
+      applyEnquiryCopy(enquiryEl.value);
+    });
   }
 
   if (params.get("thanks") === "1") {

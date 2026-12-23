@@ -36,7 +36,12 @@
         <ul id="main-menu">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li class="nav-item--has-sub">
+            <a href="services.html">Services</a>
+            <ul class="nav-sub">
+              <li><a href="adm-audit.html">ADM Audit</a></li>
+            </ul>
+          </li>
           <li class="nav-item--has-sub">
             <a href="software.html">Software</a>
             <ul class="nav-sub">
@@ -54,8 +59,8 @@
   <main id="main-content">
     <section class="section section--form section--reveal contact-page">
       <div class="contact-hero section--card">
-        <p class="services-eyebrow">We deliver on your imagination</p>
-        <h1 class="section__title">Share your business idea</h1>
+        <p id="contact-eyebrow" class="services-eyebrow">We deliver on your imagination</p>
+        <h1 id="contact-title" class="section__title">Share your business idea</h1>
         <p id="contact-intro" class="section__lead">Tell us about your idea and why you&rsquo;re the right person to lead it. We partner with ambitious founders through equity-based venture building — zero upfront cost, end-to-end delivery.</p>
       </div>
 
@@ -118,6 +123,7 @@
                     <option value="design">Design</option>
                     <option value="software">Software / Orchestrator</option>
                     <option value="ai">AI &amp; technology</option>
+                    <option value="adm">AI &amp; ADM compliance audit</option>
                   </select>
                 </div>
               </div>
@@ -140,7 +146,7 @@
             </div>
             <div class="form-group">
               <label for="contact-message">Message <span class="required" aria-hidden="true">*</span></label>
-              <textarea id="contact-message" name="message" required maxlength="10000" rows="5" placeholder="Tell us about your business idea, your domain expertise, and why you want to lead this venture."></textarea>
+              <textarea id="contact-message" name="message" required maxlength="10000" rows="5" placeholder="Tell us about your business idea, your domain expertise, and why you want to lead this venture." data-placeholder-default="Tell us about your business idea, your domain expertise, and why you want to lead this venture." data-placeholder-adm="Outline the AI tools, agents or automated workflows you use on personal data, and what you want to cover in scope."></textarea>
             </div>
 
             <button type="submit" class="cta cta--submit" id="contact-submit-btn" aria-live="polite">
@@ -153,7 +159,7 @@
         <aside class="contact-sidebar" aria-label="Contact information">
           <div class="contact-panel">
             <h2 class="contact-panel__title">What happens next</h2>
-            <ol class="contact-next-list">
+            <ol id="contact-next-list" class="contact-next-list">
               <li>We review your idea and assess partnership fit.</li>
               <li>If there is alignment, we will suggest a conversation to explore vision and feasibility.</li>
               <li>You will hear back as soon as we can, usually within a business day.</li>
@@ -161,8 +167,8 @@
           </div>
 
           <div class="contact-panel contact-panel--accent">
-            <h2 class="contact-panel__title">A good fit</h2>
-            <p>Founders with deep domain knowledge, full-time commitment, and a strong business idea ready for end-to-end execution. <a href="founders.html">See who we partner with</a>.</p>
+            <h2 id="contact-fit-title" class="contact-panel__title">A good fit</h2>
+            <p id="contact-fit-copy">Founders with deep domain knowledge, full-time commitment, and a strong business idea ready for end-to-end execution. <a href="founders.html">See who we partner with</a>.</p>
           </div>
 
           <div class="contact-panel section__meta">
@@ -189,6 +195,7 @@
       <nav aria-label="Footer navigation">
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
+        <a href="adm-audit.html">ADM Audit</a>
         <a href="founders.html">Founders</a>
         <a href="software.html">Software</a>
         <a href="contact.html">Contact Us</a>
