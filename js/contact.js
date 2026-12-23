@@ -24,8 +24,14 @@
   var fitTitleEl = document.getElementById("contact-fit-title");
   var fitCopyEl = document.getElementById("contact-fit-copy");
   var backLinkEl = document.getElementById("contact-back-link");
+  var tsEl = document.getElementById("contact-ts");
   var enquiry = params.get("enquiry");
   var contactPref = params.get("contact_pref");
+
+  // Minimum submit-time signal for the Pages Function spam check.
+  if (tsEl) {
+    tsEl.value = String(Date.now());
+  }
 
   var copy = {
     default: {
