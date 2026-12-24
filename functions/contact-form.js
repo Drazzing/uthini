@@ -13,7 +13,7 @@ const LIMITS = {
   company: 200,
   phone: 30,
 };
-const ENQUIRY_VALUES = new Set(["", "general", "founder", "venture", "consulting", "development", "design", "software", "ai", "adm"]);
+const ENQUIRY_VALUES = new Set(["", "general", "founder", "venture", "consulting", "development", "design", "software", "nexus", "ai", "adm"]);
 const CONTACT_PREF_VALUES = new Set(["", "email", "phone", "either"]);
 const ENQUIRY_LABELS = {
   general: "General enquiry",
@@ -23,6 +23,7 @@ const ENQUIRY_LABELS = {
   development: "Development",
   design: "Design",
   software: "Software / Orchestrator",
+  nexus: "Uthini Nexus",
   ai: "AI & technology",
   adm: "AI & ADM compliance audit",
 };

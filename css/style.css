@@ -1306,6 +1306,96 @@ button.cta[type="submit"],
   }
 }
 
+/* ========== Nexus product page ========== */
+.nexus-hero {
+  display: grid;
+  gap: var(--space-2xl);
+}
+@media (min-width: 64rem) {
+  .nexus-hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+  }
+}
+.nexus-hero .section__lead {
+  margin-bottom: var(--space-lg);
+}
+.nexus-trust {
+  max-width: 40rem;
+  margin-bottom: var(--space-xl);
+}
+.nexus-hero__media,
+.nexus-shot {
+  margin: 0;
+}
+.nexus-hero__media img,
+.nexus-shot img {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 28px rgba(26, 10, 36, 0.12);
+  background: #0b1020;
+}
+.nexus-hero__media figcaption,
+.nexus-shot figcaption {
+  margin-top: var(--space-sm);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+.nexus-feature {
+  display: grid;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+.nexus-feature:last-child {
+  margin-bottom: 0;
+}
+.nexus-feature__copy p {
+  margin: 0;
+  max-width: 44rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+.nexus-feature__gallery {
+  display: grid;
+  gap: var(--space-lg);
+}
+@media (min-width: 48rem) {
+  .nexus-feature__gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+.nexus-legal-note {
+  margin: var(--space-lg) 0 var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+  max-width: 44rem;
+  border-left: 3px solid var(--color-highlight-alt);
+  background: rgba(255, 197, 119, 0.12);
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.nexus-page code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: rgba(133, 3, 176, 0.08);
+}
+.software-list__preview {
+  margin: var(--space-lg) 0;
+}
+.software-list__preview img {
+  width: 100%;
+  max-width: 36rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 20px rgba(26, 10, 36, 0.1);
+  background: #0b1020;
+}
+
 /* ========== Utility ========== */
 .honeypot {
   display: none !important;

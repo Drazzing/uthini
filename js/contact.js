@@ -66,6 +66,22 @@
       backHref: "adm-audit.html",
       backLabel: "Back to ADM audit",
     },
+    nexus: {
+      eyebrow: "Uthini Nexus",
+      title: "Book a Nexus walkthrough",
+      intro:
+        "Tell us about the systems you want to connect and the leadership questions you need answered. We can arrange a walkthrough or discuss a pilot.",
+      next: [
+        "We review your outline and confirm whether a walkthrough or pilot discussion is the right next step.",
+        "If it is, we suggest a short conversation focused on your systems and reporting needs.",
+        "You will hear back as soon as we can, usually within a business day.",
+      ],
+      fitTitle: "What to include",
+      fitHtml:
+        'The systems you rely on today, the metrics leadership reviews, and whether AI tooling is in scope. <a href="nexus.html">Read about Nexus</a>.',
+      backHref: "nexus.html",
+      backLabel: "Back to Nexus",
+    },
   };
 
   function selectIfValid(selectEl, value) {
@@ -85,7 +101,7 @@
   }
 
   function applyEnquiryCopy(value) {
-    var mode = value === "adm" ? "adm" : "default";
+    var mode = copy[value] ? value : "default";
     var data = copy[mode];
 
     if (eyebrowEl) eyebrowEl.textContent = data.eyebrow;
@@ -93,10 +109,13 @@
     if (introEl) introEl.textContent = data.intro;
 
     if (messageEl) {
-      var placeholder =
+      var placeholderAttr =
         mode === "adm"
-          ? messageEl.getAttribute("data-placeholder-adm")
-          : messageEl.getAttribute("data-placeholder-default");
+          ? "data-placeholder-adm"
+          : mode === "nexus"
+            ? "data-placeholder-nexus"
+            : "data-placeholder-default";
+      var placeholder = messageEl.getAttribute(placeholderAttr);
       if (placeholder) messageEl.setAttribute("placeholder", placeholder);
     }
 
